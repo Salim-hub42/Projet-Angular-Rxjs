@@ -11,7 +11,7 @@ export const routes: Routes = [
   {
     path: '06-services-di',
     loadComponent: () =>
-      import('./widgets/06-services-di/loadout-page/loadout-page').then((m) => m.LoadoutPage),
+      import('./widgets/06-services-di/loadout-page/loadout-page').then((m) => m.default),
   },
   {
     path: '05-directives-pipes',

@@ -1,0 +1,16 @@
+<h2>Catalogue</h2>
+<ul>
+  @for (gear of catalog; track gear.id) {
+    <li>
+      {{ gear.name }} {{ gear.weight | number: '1.1-1' }} kg
+      <button
+        type="button"
+        (click)="store.addItem(gear)"
+        [disabled]="store.selectedIds().has(gear.id)"
+        [attr.aria-label]="'Ajouter ' + gear.name"
+      >
+        Ajouter
+      </button>
+    </li>
+  }
+</ul>

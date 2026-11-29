@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { GearCatalog } from '../gear-catalog/gear-catalog';
 
 @Component({
-  imports: [],
+  imports: [GearCatalog],
   selector: 'app-loadout-page',
   styleUrl: './loadout-page.scss',
   templateUrl: './loadout-page.html',
 })
-export class LoadoutPage {}
+export default class LoadoutPage {}
