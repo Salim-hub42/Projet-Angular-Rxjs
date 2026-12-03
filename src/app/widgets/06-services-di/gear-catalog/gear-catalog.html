@@ -1,8 +1,9 @@
 <h2>Catalogue</h2>
-<ul>
+<ul class="gear-list">
   @for (gear of catalog; track gear.id) {
-    <li>
-      {{ gear.name }} {{ gear.weight | number: '1.1-1' }} kg
+    <li class="gear">
+      <span class="gear__name">{{ gear.name }}</span>
+      <span class="gear__weight">{{ gear.weight | number: '1.1-1' }} kg</span>
       <button
         type="button"
         (click)="store.addItem(gear)"

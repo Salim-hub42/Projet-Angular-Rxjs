@@ -1,0 +1,63 @@
+// Le sac : le même panneau que le catalogue, mais avec une bande orange à gauche
+// (la couleur « action » du thème) pour distinguer « ce que j'ai » de « ce que je peux prendre »
+:host {
+  display: block;
+  padding: 1rem 1.1rem;
+  background: var(--hud-surface);
+  border: var(--hud-border);
+  border-left: 4px solid var(--hud-accent);
+  clip-path: var(--hud-clip);
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+.bag-list {
+  margin: 0 0 1rem; // un peu d'espace avant le bouton « Vider »
+  padding: 0;
+  list-style: none;
+}
+
+.bag-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--hud-line);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  button {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.75rem;
+  }
+}
+
+.bag-item__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+// Le message du sac vide : discret, en italique, pour qu'on comprenne que ce n'est pas un objet
+.bag-empty {
+  padding: 0.5rem 0;
+  color: var(--hud-ink-soft);
+  font-style: italic;
+}
+
+// « Vider le paquetage » est une action destructrice (tout disparaît d'un coup) : elle prend
+// la couleur d'alerte du thème. --hud-danger a un contraste AA sur le fond, en sombre comme en
+// clair. Au survol, le bouton se remplit de rouge et le texte prend la couleur du panneau
+.danger {
+  color: var(--hud-danger);
+  border-color: var(--hud-danger);
+
+  &:hover:not(:disabled) {
+    background: var(--hud-danger);
+    color: var(--hud-surface);
+  }
+}

@@ -1,0 +1,12 @@
+// Le résumé : un badge néon, comme le « Rang : recrue » de l'en-tête de l'application
+p {
+  margin: 0; // le <p> a des marges par défaut : on les retire pour l'aligner avec le titre
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--hud-glow);
+  color: var(--hud-glow);
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap; // « 3 objets · 12,4 kg » reste sur une seule ligne
+  font-variant-numeric: tabular-nums; // chiffres de même largeur : le badge ne « saute » pas
+}

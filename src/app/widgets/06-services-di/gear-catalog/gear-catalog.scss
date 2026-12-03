@@ -1,0 +1,55 @@
+// Le composant entier est un panneau de HUD : fond acier, bordure, coins coupés.
+// :host = la balise <app-gear-catalog> elle-même (par défaut, elle est « inline » : sans
+// display: block, le fond et le padding ne s'appliqueraient pas correctement)
+:host {
+  display: block;
+  padding: 1rem 1.1rem;
+  background: var(--hud-surface);
+  border: var(--hud-border);
+  border-left: 4px solid var(--hud-glow);
+  clip-path: var(--hud-clip);
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+// La liste : sans puces ni marge à gauche
+.gear-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Une ligne : le nom prend toute la place disponible (flex: 1), le poids et le bouton se
+// rangent à droite. Une fine ligne pointillée sépare les objets, sauf après le dernier
+.gear {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--hud-line);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  button {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.75rem;
+  }
+}
+
+.gear__name {
+  flex: 1;
+  min-width: 0; // un nom très long passe à la ligne au lieu de pousser le bouton hors du cadre
+  overflow-wrap: anywhere;
+}
+
+// Le poids : en texte secondaire, chiffres de même largeur pour que les « kg » s'alignent
+.gear__weight {
+  color: var(--hud-ink-soft);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap; // « 1,2 kg » ne se coupe jamais en deux
+}

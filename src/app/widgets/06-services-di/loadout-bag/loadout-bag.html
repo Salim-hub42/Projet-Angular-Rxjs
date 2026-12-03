@@ -1,8 +1,8 @@
 <h2>Mon paquetage</h2>
-<ul>
+<ul class="bag-list">
   @for (gear of items(); track gear.id) {
-    <li>
-      {{ gear.name }}
+    <li class="bag-item">
+      <span class="bag-item__name">{{ gear.name }}</span>
       <button
         type="button"
         (click)="store.removeItem(gear.id)"
@@ -12,9 +12,14 @@
       </button>
     </li>
   } @empty {
-    <li>Le paquetage est vide.</li>
+    <li class="bag-empty">Le paquetage est vide.</li>
   }
 </ul>
-<button type="button" (click)="store.clear()" [disabled]="store.itemCount() === 0">
+<button
+  type="button"
+  class="danger"
+  (click)="store.clear()"
+  [disabled]="store.itemCount() === 0"
+>
   Vider le paquetage
 </button>
