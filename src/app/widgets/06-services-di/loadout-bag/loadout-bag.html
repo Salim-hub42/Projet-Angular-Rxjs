@@ -1,0 +1,20 @@
+<h2>Mon paquetage</h2>
+<ul>
+  @for (gear of items(); track gear.id) {
+    <li>
+      {{ gear.name }}
+      <button
+        type="button"
+        (click)="store.removeItem(gear.id)"
+        [attr.aria-label]="'Retirer ' + gear.name"
+      >
+        Retirer
+      </button>
+    </li>
+  } @empty {
+    <li>Le paquetage est vide.</li>
+  }
+</ul>
+<button type="button" (click)="store.clear()" [disabled]="store.itemCount() === 0">
+  Vider le paquetage
+</button>
