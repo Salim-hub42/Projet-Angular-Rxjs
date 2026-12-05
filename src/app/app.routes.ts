@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { LOADOUT_CONFIG } from './widgets/06-services-di/loadout-config';
+import { LoadoutStore } from './widgets/06-services-di/loadout-store';
 
 export const routes: Routes = [
   {
@@ -12,6 +14,7 @@ export const routes: Routes = [
     path: '06-services-di',
     loadComponent: () =>
       import('./widgets/06-services-di/loadout-page/loadout-page').then((m) => m.default),
+    providers: [LoadoutStore, { provide: LOADOUT_CONFIG, useValue: { maxWeight: 20 } }],
   },
   {
     path: '05-directives-pipes',
