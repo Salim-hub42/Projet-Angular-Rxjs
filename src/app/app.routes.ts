@@ -14,7 +14,7 @@ export const routes: Routes = [
     path: '06-services-di',
     loadComponent: () =>
       import('./widgets/06-services-di/loadout-page/loadout-page').then((m) => m.default),
-    providers: [LoadoutStore, { provide: LOADOUT_CONFIG, useValue: { maxWeight: 20 } }],
+    providers: [LoadoutStore, { provide: LOADOUT_CONFIG, useValue: { maxWeight: 10 } }],
   },
   {
     path: '05-directives-pipes',

@@ -22,9 +22,14 @@ export class LoadoutStore {
 
   addItem(item: Gear): void {
     const isPresent = this.selectedIds().has(item.id);
+    const isTooHeavy = item.weight > this.remainingWeight();
     if (isPresent) {
       return;
     }
+    if (isTooHeavy) {
+      return;
+    }
+
     this.items.update((currentItems) => [...currentItems, item]);
   }
 

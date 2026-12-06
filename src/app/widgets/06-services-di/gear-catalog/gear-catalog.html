@@ -7,7 +7,7 @@
       <button
         type="button"
         (click)="store.addItem(gear)"
-        [disabled]="store.selectedIds().has(gear.id)"
+        [disabled]="store.selectedIds().has(gear.id) || gear.weight > store.remainingWeight()"
         [attr.aria-label]="'Ajouter ' + gear.name"
       >
         Ajouter

@@ -1,3 +1,4 @@
 <p role="status">
-  {{ store.itemCount() }} {{ itemLabel() }} · {{ store.totalWeight() | number: '1.1-1' }} kg
+  {{ store.itemCount() }} {{ itemLabel() }} · {{ store.totalWeight() | number: '1.1-1' }} kg · Reste
+  {{ store.remainingWeight() | number: '1.1-1' }} kg
 </p>
