@@ -1,4 +1,4 @@
-<h2>Mon paquetage</h2>
+<h3>Mon paquetage</h3>
 <ul class="bag-list">
   @for (gear of items(); track gear.id) {
     <li class="bag-item">
@@ -15,11 +15,6 @@
     <li class="bag-empty">Le paquetage est vide.</li>
   }
 </ul>
-<button
-  type="button"
-  class="danger"
-  (click)="store.clear()"
-  [disabled]="store.itemCount() === 0"
->
+<button type="button" class="danger" (click)="store.clear()" [disabled]="store.itemCount() === 0">
   Vider le paquetage
 </button>
