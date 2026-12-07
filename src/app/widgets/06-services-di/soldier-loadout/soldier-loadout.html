@@ -1,4 +1,7 @@
-<h2>Soldat {{ soldierName() }}</h2>
-<app-loadout-summary />
+<!-- L'en-tête du soldat : son nom à gauche, son résumé (badge) à droite -->
+<header class="soldier__header">
+  <h2>Soldat {{ soldierName() }}</h2>
+  <app-loadout-summary />
+</header>
 <app-gear-catalog />
 <app-loadout-bag />

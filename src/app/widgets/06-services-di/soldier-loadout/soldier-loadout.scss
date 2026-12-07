@@ -1,0 +1,39 @@
+// Un soldat = une « zone » qui regroupe son résumé, son catalogue et son sac. Le cadre est plus
+// discret que les panneaux (pointillés, fond légèrement assombri) : il regroupe sans voler la
+// vedette au contenu. color-mix mélange le fond profond du thème avec du transparent
+:host {
+  display: grid;
+  // Catalogue et sac côte à côte dès qu'il y a la place pour deux colonnes de 18rem,
+  // l'un sous l'autre sur un téléphone. min(100%, 18rem) évite tout débordement
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  align-items: start; // le sac garde sa propre hauteur au lieu de s'étirer comme le catalogue
+  padding: 1.1rem;
+  border: 1px dashed var(--hud-line);
+  background: color-mix(in srgb, var(--hud-bg-deep) 45%, transparent);
+}
+
+// L'en-tête du soldat prend toute la largeur (de la première à la dernière colonne) : le nom
+// à gauche, le badge du résumé à droite, et le badge passe dessous sur un écran étroit
+.soldier__header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--hud-glow);
+  }
+
+  // Le petit triangle orange devant le nom, comme celui du titre de l'application.
+  // Il est décoratif : le « / '' » donne un texte alternatif vide, pour qu'un lecteur d'écran
+  // n'annonce pas « triangle noir » avant le nom du soldat
+  h2::before {
+    content: '◢ ' / '';
+    color: var(--hud-accent);
+  }
+}
