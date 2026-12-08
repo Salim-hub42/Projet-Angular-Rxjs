@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SquadeRadio } from './squade-radio';
+import { SquadRadio } from './squad-radio';
 
 describe('SquadeRadio', () => {
-  let component: SquadeRadio;
-  let fixture: ComponentFixture<SquadeRadio>;
+  let component: SquadRadio;
+  let fixture: ComponentFixture<SquadRadio>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SquadeRadio],
+      imports: [SquadRadio],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SquadeRadio);
+    fixture = TestBed.createComponent(SquadRadio);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -11,6 +11,11 @@ export const routes: Routes = [
       ),
   },
   {
+    path: '07-observable-rxjs',
+    loadComponent: () =>
+      import('./widgets/07-observable-rxjs/squad-radio/squad-radio').then((m) => m.SquadRadio),
+  },
+  {
     path: '06-services-di',
     loadComponent: () =>
       import('./widgets/06-services-di/loadout-page/loadout-page').then((m) => m.default),

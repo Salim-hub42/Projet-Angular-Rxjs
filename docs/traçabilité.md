@@ -99,7 +99,7 @@ Légende : ★ cœur · ○ courant · · référence
 
 | ✓ | Notion | Priorité | Widget | Fichier | Quand l'utiliser en vrai |
 | --- | --- | --- | --- | --- | --- |
-| ⬜ | Observable paresseux, `new Observable(subscriber => …)` | ★ | Radio de l'escouade | `widgets/07-observable/` | Pour envelopper une source qui n'en fournit pas (API à callbacks, WebSocket maison) ; sinon, pour comprendre ce que font `of`, `interval`, `HttpClient` |
+| ⬜ | Observable paresseux, `new Observable(subscriber => …)` | ★ | Radio de l'escouade | `widgets/07-observable-rxjs/` | Pour envelopper une source qui n'en fournit pas (API à callbacks, WebSocket maison) ; sinon, pour comprendre ce que font `of`, `interval`, `HttpClient` |
 | ⬜ | Contrat de l'Observer (`next` / `error` / `complete`, objet Observer) | ★ | Radio de l'escouade | `squad-radio.ts` | À chaque `subscribe` : traiter l'erreur d'une requête, savoir qu'une erreur termine le flux |
 | ⬜ | `subscribe()` → `Subscription`, `unsubscribe()`, teardown | ★ | Radio de l'escouade | `squad-radio.ts` | Pour annuler une opération en cours et libérer ses ressources (minuteur, écouteur, connexion) |
 | ⬜ | Fuites mémoire et désinscription (complétion naturelle, pipe `async`, `takeUntilDestroyed`) | ★ | Radio de l'escouade | `squad-radio.ts`, `squad-radio.html` | Chaque fois qu'on s'abonne dans un composant : prévoir la fin de l'abonnement |

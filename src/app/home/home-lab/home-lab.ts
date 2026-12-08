@@ -42,5 +42,11 @@ export class HomeLab {
       label: 'Angular',
       path: '/06-services-di',
     },
+    {
+      number: 7,
+      title: "Qu'est-ce qu'un Observable ?",
+      label: 'RxJS',
+      path: '/07-observable-rxjs',
+    },
   ];
 }
