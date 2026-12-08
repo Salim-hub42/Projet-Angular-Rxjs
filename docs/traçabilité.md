@@ -94,3 +94,19 @@ Légende : ★ cœur · ○ courant · · référence
 | — | Options `optional` / `self` / `skipSelf` de `inject()` | · | — | — | Pour une dépendance facultative, ou dans une bibliothèque de composants imbriqués |
 | — | `injectAsync` (services chargés à la demande) | · | Paquetage de l'escouade (bonus) | — | Pour un service lourd et rarement utilisé (export PDF, éditeur riche), téléchargé seulement au besoin |
 | — | Options `factory` / `autoProvided` de `@Service()` | · | Paquetage de l'escouade (`autoProvided: false`) | `loadout-store.ts` | Pour choisir l'implémentation à la création, ou fournir un service seulement à une partie de l'app |
+
+## Module 7 — [RxJS] Qu'est-ce qu'un Observable ?
+
+| ✓ | Notion | Priorité | Widget | Fichier | Quand l'utiliser en vrai |
+| --- | --- | --- | --- | --- | --- |
+| ⬜ | Observable paresseux, `new Observable(subscriber => …)` | ★ | Radio de l'escouade | `widgets/07-observable/` | Pour envelopper une source qui n'en fournit pas (API à callbacks, WebSocket maison) ; sinon, pour comprendre ce que font `of`, `interval`, `HttpClient` |
+| ⬜ | Contrat de l'Observer (`next` / `error` / `complete`, objet Observer) | ★ | Radio de l'escouade | `squad-radio.ts` | À chaque `subscribe` : traiter l'erreur d'une requête, savoir qu'une erreur termine le flux |
+| ⬜ | `subscribe()` → `Subscription`, `unsubscribe()`, teardown | ★ | Radio de l'escouade | `squad-radio.ts` | Pour annuler une opération en cours et libérer ses ressources (minuteur, écouteur, connexion) |
+| ⬜ | Fuites mémoire et désinscription (complétion naturelle, pipe `async`, `takeUntilDestroyed`) | ★ | Radio de l'escouade | `squad-radio.ts`, `squad-radio.html` | Chaque fois qu'on s'abonne dans un composant : prévoir la fin de l'abonnement |
+| ⬜ | Lire un diagramme marble | ★ | Radio de l'escouade (étape 9) | `docs/07-qu-est-ce-qu-un-observable.md` | Pour comprendre la doc d'un opérateur et raisonner sur un flux avant de le coder |
+| ⬜ | Anatomie de `pipe()` (opérateurs `filter`, `map`) | ★ | Radio de l'escouade | `squad-radio.ts` | Pour transformer un flux sans toucher à la source : toute chaîne RxJS passe par là |
+| ⬜ | Unicast, cold vs hot | ○ | Radio de l'escouade (étape 6) | `squad-radio.ts` | Pour éviter les requêtes HTTP en double (deux `async` sur le même `http.get`) |
+| ⬜ | Synchrone vs asynchrone | ○ | Radio de l'escouade (étape 8) | `squad-radio.ts` | Pour prévoir l'ordre d'exécution et savoir quand un abonnement est déjà terminé |
+| ⬜ | Observable vs Promise vs signal | ○ | Radio de l'escouade (étape 11) | `docs/07-qu-est-ce-qu-un-observable.md` | Pour choisir : état courant → signal, événements dans le temps → Observable, une seule valeur à attendre → Promise |
+| — | `toSignal` (aperçu) | · | Radio de l'escouade (bonus) | — | Pour utiliser un Observable dans un `computed` ou un template sans `subscribe` (module 19) |
+| — | `Subscription.add()`, `subscriber.closed`, `isObservable()` | · | — | — | Pour regrouper des tickets, ou arrêter tôt une recette longue |
