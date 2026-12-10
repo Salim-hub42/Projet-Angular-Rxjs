@@ -1,9 +1,80 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RadioEventKind, RadioLogEntry } from '../radio-log';
+import { DatePipe } from '@angular/common';
+import { Observable } from 'rxjs';
+
+const RADIO_MESSAGES = [
+  'Escouade Alpha en position',
+  'Contact visuel au nord',
+  'RAS',
+  'Demande de soutien',
+  'RAS',
+  'Tir sur position',
+];
+
+const MESSAGE_INTERVAL_MS = 1500;
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-squad-radio',
   styleUrl: './squad-radio.scss',
   templateUrl: './squad-radio.html',
 })
-export class SquadRadio {}
+export class SquadRadio {
+  protected readonly log = signal<RadioLogEntry[]>([]);
+  protected readonly activeReceivers = signal(0);
+  private nextLogId = 1;
+  private nextReceiverId = 1;
+
+  private readonly radio$ = new Observable<string>((subscriber) => {
+    this.activeReceivers.update((value) => value + 1);
+    let index = 0;
+    console.log('émetteur allumé');
+
+    const timerId = setInterval(() => {
+      const message = RADIO_MESSAGES[index];
+      console.log('envoi : ' + message);
+      subscriber.next(message);
+      index++;
+
+      if (RADIO_MESSAGES.length === index) {
+        subscriber.complete();
+      }
+    }, MESSAGE_INTERVAL_MS);
+
+    return () => {
+      clearInterval(timerId);
+      this.activeReceivers.update((value) => value - 1);
+      this.addLog('teardown', 'Émetteur éteint');
+      console.log('émetteur éteint');
+    };
+  });
+
+  constructor() {
+    this.addLog('info', 'Radio prête');
+  }
+
+  protected connectReceiver(): void {
+    const receiverId = this.nextReceiverId++;
+    this.addLog('subscribe', `Récepteur n°${receiverId} branché`);
+
+    this.radio$.subscribe({
+      next: (message) => this.addLog('next', `R${receiverId} : ${message}`),
+      complete: () => this.addLog('complete', `R${receiverId} terminé`),
+    });
+  }
+
+  private addLog(kind: RadioEventKind, text: string): void {
+    const entry: RadioLogEntry = {
+      id: this.nextLogId++,
+      time: Date.now(),
+      kind,
+      text,
+    };
+    this.log.update((logs) => [...logs, entry]);
+  }
+
+  protected clearLog(): void {
+    this.log.set([]);
+  }
+}
