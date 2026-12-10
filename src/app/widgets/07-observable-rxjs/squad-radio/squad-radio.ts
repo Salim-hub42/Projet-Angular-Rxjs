@@ -46,7 +46,6 @@ export class SquadRadio {
       clearInterval(timerId);
       this.activeReceivers.update((value) => value - 1);
       this.addLog('teardown', 'Émetteur éteint');
-      console.log('émetteur éteint');
     };
   });
 
@@ -60,7 +59,7 @@ export class SquadRadio {
 
     this.radio$.subscribe({
       next: (message) => this.addLog('next', `R${receiverId} : ${message}`),
-      complete: () => this.addLog('complete', `R${receiverId} terminé`),
+      complete: () => {},
     });
   }
 

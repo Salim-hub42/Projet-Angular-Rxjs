@@ -1,4 +1,6 @@
 <h1>Frappe d'artillerie</h1>
+<button type="button" (click)="requestStrike()">Lancer une frappe</button>
+<button type="button" (click)="cancelStrikes()">Annuler les frappes</button>
 <ol>
   @for (line of lines(); track $index) {
     <li>{{ line }}</li>
