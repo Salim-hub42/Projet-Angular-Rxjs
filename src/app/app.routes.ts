@@ -4,6 +4,11 @@ import { LoadoutStore } from './widgets/06-services-di/loadout-store';
 
 export const routes: Routes = [
   {
+    path: 'test-observable',
+    loadComponent: () =>
+      import('./tests/test-observable/test-observable').then((m) => m.TestObservable),
+  },
+  {
     path: 'test-component',
     loadComponent: () =>
       import('./tests/component-test-parent/component-test-parent').then(
