@@ -3,6 +3,9 @@
 <p>Nombre de récepteurs connectés : {{ activeReceivers() }}</p>
 <button type="button" (click)="clearLog()">Effacer le journal</button>
 <button type="button" (click)="connectReceiver()">Brancher un récepteur</button>
+<button type="button" (click)="disconnectAll()" [disabled]="activeReceivers() === 0">
+  Tout débrancher
+</button>
 <div role="log" aria-label="Journal de la radio">
   <ol>
     @for (entry of log(); track entry.id) {
