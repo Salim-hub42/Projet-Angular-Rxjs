@@ -3,7 +3,7 @@
 <p>Nombre de récepteurs connectés : {{ activeReceivers() }}</p>
 <button type="button" (click)="clearLog()">Effacer le journal</button>
 <button type="button" (click)="connectReceiver()">Brancher un récepteur</button>
-<button type="button" (click)="connectFilterdReceiver()">Brancher un récepteur filtré</button>
+<button type="button" (click)="connecteFilterdReceiver()">Brancher un récepteur filtré</button>
 <button type="button" (click)="disconnectAll()" [disabled]="activeReceivers() === 0">
   Tout débrancher
 </button>

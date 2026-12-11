@@ -1,7 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject, DestroyRef } from '@angular/core';
 import { RadioEventKind, RadioLogEntry } from '../radio-log';
 import { DatePipe } from '@angular/common';
 import { Observable, Subscription, filter, map } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 const RADIO_MESSAGES = [
   'Escouade Alpha en position',
@@ -27,6 +28,7 @@ export class SquadRadio {
   private nextReceiverId = 1;
   private subscriptions: Subscription[] = [];
   protected readonly jammed = signal(false);
+  private destroyRef = inject(DestroyRef);
 
   private readonly radio$ = new Observable<string>((subscriber) => {
     this.activeReceivers.update((value) => value + 1);
@@ -52,6 +54,7 @@ export class SquadRadio {
       clearInterval(timerId);
       this.activeReceivers.update((value) => value - 1);
       this.addLog('teardown', 'Émetteur éteint');
+      console.log('émetteur éteint');
     };
   });
 
@@ -75,7 +78,7 @@ export class SquadRadio {
     const receiverId = this.nextReceiverId++;
     this.addLog('subscribe', `Récepteur n°${receiverId} branché`);
 
-    const subscription = source$.subscribe({
+    const subscription = source$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (message) => this.addLog('next', `R${receiverId} : ${message}`),
       error: (message) => this.addLog('error', `R${receiverId} : ${message}`),
       complete: () => this.addLog('complete', `R${receiverId} terminé`),
@@ -87,7 +90,7 @@ export class SquadRadio {
     this.listen(this.radio$);
   }
 
-  protected connectFilterdReceiver(): void {
+  protected connecteFilterdReceiver(): void {
     this.listen(this.filteredRadio$);
   }
 
