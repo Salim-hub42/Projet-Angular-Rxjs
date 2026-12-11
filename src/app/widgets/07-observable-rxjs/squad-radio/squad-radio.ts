@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RadioEventKind, RadioLogEntry } from '../radio-log';
 import { DatePipe } from '@angular/common';
-import { Observable, Subscriber, Subscription } from 'rxjs';
+import { Observable, Subscription, filter, map } from 'rxjs';
 
 const RADIO_MESSAGES = [
   'Escouade Alpha en position',
@@ -55,6 +55,11 @@ export class SquadRadio {
     };
   });
 
+  private readonly filteredRadio$ = this.radio$.pipe(
+    filter((word) => word !== 'RAS'),
+    map((word) => word.toUpperCase()),
+  );
+
   private readonly statusReport$ = new Observable<string>((subscriber) => {
     subscriber.next('Munition : ok');
     subscriber.next('Carburant : 60 %');
@@ -66,16 +71,24 @@ export class SquadRadio {
     this.addLog('info', 'Radio prête');
   }
 
-  protected connectReceiver(): void {
+  private listen(source$: Observable<string>): void {
     const receiverId = this.nextReceiverId++;
     this.addLog('subscribe', `Récepteur n°${receiverId} branché`);
 
-    const subscription = this.radio$.subscribe({
+    const subscription = source$.subscribe({
       next: (message) => this.addLog('next', `R${receiverId} : ${message}`),
       error: (message) => this.addLog('error', `R${receiverId} : ${message}`),
       complete: () => this.addLog('complete', `R${receiverId} terminé`),
     });
     this.subscriptions.push(subscription);
+  }
+
+  protected connectReceiver(): void {
+    this.listen(this.radio$);
+  }
+
+  protected connectFilterdReceiver(): void {
+    this.listen(this.filteredRadio$);
   }
 
   protected disconnectAll(): void {
