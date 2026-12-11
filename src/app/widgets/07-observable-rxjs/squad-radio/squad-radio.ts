@@ -26,6 +26,7 @@ export class SquadRadio {
   private nextLogId = 1;
   private nextReceiverId = 1;
   private subscriptions: Subscription[] = [];
+  protected readonly jammed = signal(false);
 
   private readonly radio$ = new Observable<string>((subscriber) => {
     this.activeReceivers.update((value) => value + 1);
@@ -34,6 +35,10 @@ export class SquadRadio {
 
     const timerId = setInterval(() => {
       const message = RADIO_MESSAGES[index];
+      if (index === 2 && this.jammed()) {
+        subscriber.error(new Error('Brouillage sur la fréquence'));
+        return;
+      }
       console.log('envoi : ' + message);
       subscriber.next(message);
       index++;
@@ -60,6 +65,7 @@ export class SquadRadio {
 
     const subscription = this.radio$.subscribe({
       next: (message) => this.addLog('next', `R${receiverId} : ${message}`),
+      error: (message) => this.addLog('error', `R${receiverId} : ${message}`),
       complete: () => this.addLog('complete', `R${receiverId} terminé`),
     });
     this.subscriptions.push(subscription);
@@ -80,6 +86,10 @@ export class SquadRadio {
       text,
     };
     this.log.update((logs) => [...logs, entry]);
+  }
+
+  protected toggleJammed(): void {
+    this.jammed.update((jammed) => !jammed);
   }
 
   protected clearLog(): void {

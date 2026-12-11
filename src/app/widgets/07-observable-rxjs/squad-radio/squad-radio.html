@@ -6,6 +6,10 @@
 <button type="button" (click)="disconnectAll()" [disabled]="activeReceivers() === 0">
   Tout débrancher
 </button>
+<label>
+  <input type="checkbox" [checked]="jammed()" (change)="toggleJammed()" />
+  Brouillage
+</label>
 <div role="log" aria-label="Journal de la radio">
   <ol>
     @for (entry of log(); track entry.id) {
