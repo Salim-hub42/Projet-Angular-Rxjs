@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RadioEventKind, RadioLogEntry } from '../radio-log';
 import { DatePipe } from '@angular/common';
-import { Observable, Subscription } from 'rxjs';
+import { Observable, Subscriber, Subscription } from 'rxjs';
 
 const RADIO_MESSAGES = [
   'Escouade Alpha en position',
@@ -55,6 +55,13 @@ export class SquadRadio {
     };
   });
 
+  private readonly statusReport$ = new Observable<string>((subscriber) => {
+    subscriber.next('Munition : ok');
+    subscriber.next('Carburant : 60 %');
+    subscriber.next('Moral : bon');
+    subscriber.complete();
+  });
+
   constructor() {
     this.addLog('info', 'Radio prête');
   }
@@ -76,6 +83,15 @@ export class SquadRadio {
       subscription.unsubscribe();
     }
     this.subscriptions = [];
+  }
+
+  protected requestStatusReport(): void {
+    this.addLog('info', 'Avant subscribe');
+    this.statusReport$.subscribe({
+      next: (message) => this.addLog('next', message),
+      complete: () => this.addLog('complete', 'Rapport terminé'),
+    });
+    this.addLog('info', 'Après subscribe ');
   }
 
   private addLog(kind: RadioEventKind, text: string): void {

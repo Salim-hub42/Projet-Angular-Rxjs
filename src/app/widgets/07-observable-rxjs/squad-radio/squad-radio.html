@@ -6,6 +6,7 @@
 <button type="button" (click)="disconnectAll()" [disabled]="activeReceivers() === 0">
   Tout débrancher
 </button>
+<button type="button" (click)="requestStatusReport()">Rapport d'état</button>
 <label>
   <input type="checkbox" [checked]="jammed()" (change)="toggleJammed()" />
   Brouillage
