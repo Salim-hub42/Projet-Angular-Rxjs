@@ -110,3 +110,15 @@ Légende : ★ cœur · ○ courant · · référence
 | ✅ | Observable vs Promise vs signal | ○ | Radio de l'escouade (étape 11) | `docs/07-qu-est-ce-qu-un-observable.md` | Pour choisir : état courant → signal, événements dans le temps → Observable, une seule valeur à attendre → Promise |
 | — | `toSignal` (aperçu) | · | Radio de l'escouade (bonus) | — | Pour utiliser un Observable dans un `computed` ou un template sans `subscribe` (module 19) |
 | — | `Subscription.add()`, `subscriber.closed`, `isObservable()` | · | — | — | Pour regrouper des tickets, ou arrêter tôt une recette longue |
+
+## Module 8 — [RxJS] Création d'Observables
+
+| ✓ | Notion | Priorité | Widget | Fichier | Quand l'utiliser en vrai |
+| --- | --- | --- | --- | --- | --- |
+| ⬜ | `of` | ★ | Poste de commandement (étape 3) | `widgets/08-creation-rxjs/` | Pour renvoyer une valeur déjà connue là où un Observable est attendu : cache, valeur de secours, faux service dans un test |
+| ⬜ | `from` (tableau, Promise) | ★ | Poste de commandement (étapes 4 et 5) | `command-post.ts` | Pour brancher une Promise (SDK, `fetch`, API du navigateur) dans une chaîne RxJS |
+| ⬜ | `fromEvent` | ★ | Poste de commandement (étape 8) | `command-post.ts` | Pour traiter des événements du navigateur comme un flux (scroll, resize, glisser-déposer) ; sinon, `(event)` ou `host` |
+| ⬜ | `interval`, `timer` | ○ | Poste de commandement (étapes 6 et 7) | `command-post.ts` | Horloge, compte à rebours, action différée, polling avec `timer(0, N)` |
+| ⬜ | `EMPTY`, `throwError` | ○ | Poste de commandement (étape 9) | `command-post.ts` | Dans `catchError` / `switchMap` : « ne rien faire » ou relancer une erreur ; simuler une API qui échoue |
+| ⬜ | `firstValueFrom` / `lastValueFrom` | ○ | Poste de commandement (étape 10) | `command-post.ts` | Pour lire une valeur d'un Observable avec `await` (garde, test, bibliothèque à Promises) ; remplace `toPromise()` |
+| — | `defer`, `range`, `iif`, `NEVER` | · | Poste de commandement (bonus `defer`) | — | `defer` : rendre une Promise paresseuse ; les autres : tests et cas rares |
