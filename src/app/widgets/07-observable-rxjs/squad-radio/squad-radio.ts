@@ -1,6 +1,6 @@
 import { Component, signal, inject, DestroyRef } from '@angular/core';
 import { RadioEventKind, RadioLogEntry } from '../radio-log';
-import { DatePipe } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { Observable, Subscription, filter, map } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -16,7 +16,7 @@ const RADIO_MESSAGES = [
 const MESSAGE_INTERVAL_MS = 1500;
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, AsyncPipe],
   selector: 'app-squad-radio',
   styleUrl: './squad-radio.scss',
   templateUrl: './squad-radio.html',
@@ -30,7 +30,7 @@ export class SquadRadio {
   protected readonly jammed = signal(false);
   private destroyRef = inject(DestroyRef);
 
-  private readonly radio$ = new Observable<string>((subscriber) => {
+  protected readonly radio$ = new Observable<string>((subscriber) => {
     this.activeReceivers.update((value) => value + 1);
     let index = 0;
     console.log('émetteur allumé');

@@ -1,6 +1,7 @@
 <h1>Radio de l'escouade</h1>
 
 <p>Nombre de récepteurs connectés : {{ activeReceivers() }}</p>
+<p>Dernier message : {{ (radio$ | async) ?? 'Silence radio' }}</p>
 <button type="button" (click)="clearLog()">Effacer le journal</button>
 <button type="button" (click)="connectReceiver()">Brancher un récepteur</button>
 <button type="button" (click)="connecteFilterdReceiver()">Brancher un récepteur filtré</button>
