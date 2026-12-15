@@ -48,5 +48,11 @@ export class HomeLab {
       label: 'RxJS',
       path: '/07-observable-rxjs',
     },
+    {
+      number: 8,
+      title: "Création d'Observables",
+      label: 'RxJS',
+      path: '/08-creation-rxjs',
+    },
   ];
 }

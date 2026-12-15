@@ -16,6 +16,11 @@ export const routes: Routes = [
       ),
   },
   {
+    path: '08-creation-rxjs',
+    loadComponent: () =>
+      import('./widgets/08-creation-rxjs/command-post/command-post').then((m) => m.CommandPost),
+  },
+  {
     path: '07-observable-rxjs',
     loadComponent: () =>
       import('./widgets/07-observable-rxjs/squad-radio/squad-radio').then((m) => m.SquadRadio),
