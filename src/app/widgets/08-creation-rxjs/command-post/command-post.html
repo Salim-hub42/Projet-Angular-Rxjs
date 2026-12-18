@@ -2,6 +2,7 @@
 
 <button type="button" (click)="clearLog()">Effacer le journal</button>
 <button type="button" (click)="displaySoldiersName()">Appel nominal</button>
+<button type="button" (click)="checkInventory()">Inventaire</button>
 <div role="log" aria-label="Journal du poste de commandement">
   @for (entry of log(); track entry.id) {
     <p>{{ entry.time | date: 'HH:mm:ss.SSS' }} - {{ entry.source }} - {{ entry.text }}</p>

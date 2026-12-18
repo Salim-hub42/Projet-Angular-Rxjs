@@ -1,10 +1,19 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { CommandLogEntry, RxjsFunction } from '../command-log';
 import { DatePipe } from '@angular/common';
-import { Observable, of, Subscription } from 'rxjs';
+import { from, map, Observable, of, Subscription } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-const SQUAD = ['Salim', 'Tommy', 'Graphy', 'Tonton'];
+interface Supply {
+  label: string;
+  quantity: number;
+}
+
+const SUPPLY_CRATES: Supply[] = [
+  { label: 'Trousse de soins', quantity: 5 },
+  { label: 'Grenades tactiques', quantity: 3 },
+  { label: 'Explosif C4', quantity: 6 },
+];
 
 @Component({
   imports: [DatePipe],
@@ -28,6 +37,13 @@ export class CommandPost {
 
   protected displaySoldiersName(): void {
     this.watch('of', of('Salim', 'Tommy', 'Graphy', 'Tonton'));
+  }
+
+  protected checkInventory(): void {
+    this.watch(
+      'from',
+      from(SUPPLY_CRATES).pipe(map((supply) => `${supply.label} : ${supply.quantity}`)),
+    );
   }
 
   private write(source: RxjsFunction, text: string): void {
