@@ -1,6 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { CommandLogEntry, RxjsFunction } from '../command-log';
 import { DatePipe } from '@angular/common';
+import { Observable, Subscription, of } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [DatePipe],
@@ -9,14 +11,17 @@ import { DatePipe } from '@angular/common';
   templateUrl: './command-post.html',
 })
 export class CommandPost {
+  private readonly destroyRef = inject(DestroyRef);
   protected readonly log = signal<CommandLogEntry[]>([]);
   private nextLogId = 1;
 
-  constructor() {
-    this.write('of', 'test 1');
-    this.write('from', 'test 2');
-    this.write('interval', 'test 3');
-    this.write('throwError', 'test 4');
+  private watch<T>(source: RxjsFunction, source$: Observable<T>): Subscription {
+    const subscription = source$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (value) => this.write(source, `next : ${value}`),
+      error: (err: Error) => this.write(source, `error : ${err.message}`),
+      complete: () => this.write(source, 'complete'),
+    });
+    return subscription;
   }
 
   private write(source: RxjsFunction, text: string): void {

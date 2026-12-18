@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Claude Code : mode exercice (état perso, voir .claude/hooks/exercise-guard.mjs)
+.claude/exercise-mode
