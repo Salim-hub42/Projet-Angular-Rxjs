@@ -1,8 +1,10 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { CommandLogEntry, RxjsFunction } from '../command-log';
 import { DatePipe } from '@angular/common';
-import { Observable, Subscription, of } from 'rxjs';
+import { Observable, of, Subscription } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
+const SQUAD = ['Salim', 'Tommy', 'Graphy', 'Tonton'];
 
 @Component({
   imports: [DatePipe],
@@ -22,6 +24,10 @@ export class CommandPost {
       complete: () => this.write(source, 'complete'),
     });
     return subscription;
+  }
+
+  protected displaySoldiersName(): void {
+    this.watch('of', of('Salim', 'Tommy', 'Graphy', 'Tonton'));
   }
 
   private write(source: RxjsFunction, text: string): void {
