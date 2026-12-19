@@ -15,6 +15,15 @@ const SUPPLY_CRATES: Supply[] = [
   { label: 'Explosif C4', quantity: 6 },
 ];
 
+const ORDERS_DELAY_MS = 2000;
+
+function requestOrders(): Promise<string> {
+  console.log('[QG] ordres en préparation');
+  return new Promise((resolve) => {
+    setTimeout(() => resolve('Prendre la colline 402'), ORDERS_DELAY_MS);
+  });
+}
+
 @Component({
   imports: [DatePipe],
   selector: 'app-command-post',
@@ -58,5 +67,9 @@ export class CommandPost {
 
   protected clearLog(): void {
     this.log.set([]);
+  }
+
+  protected watchPromise(): void {
+    this.watch('from', from(requestOrders()));
   }
 }
