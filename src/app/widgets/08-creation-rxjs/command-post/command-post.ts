@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { CommandLogEntry, RxjsFunction } from '../command-log';
 import { DatePipe } from '@angular/common';
 import { from, interval, map, Observable, of, Subscription } from 'rxjs';
@@ -47,6 +47,10 @@ export class CommandPost {
     return subscription;
   }
 
+  protected readonly toggleButtonLabel = computed(() =>
+    this.patrolActive() ? 'Arrêter la patrouille' : 'Démarrer la patrouille',
+  );
+
   protected displaySoldiersName(): void {
     this.watch('of', of('Salim', 'Tommy', 'Graphy', 'Tonton'));
   }
@@ -85,7 +89,7 @@ export class CommandPost {
     } else {
       this.patrolSubscription = this.watch(
         'interval',
-        interval(PATROL_INTERVAL_MS).pipe(map((n) => `Point de controle ${n + 1}`)),
+        interval(PATROL_INTERVAL_MS).pipe(map((n) => `Point de contrôle n° ${n + 1}`)),
       );
       this.patrolActive.set(true);
     }
