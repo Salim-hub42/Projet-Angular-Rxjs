@@ -5,6 +5,7 @@
 <button type="button" (click)="checkInventory()">Inventaire</button>
 <button type="button" (click)="watchPromise()">Demander les ordres</button>
 <button type="button" (click)="togglePatrol()">{{ toggleButtonLabel() }}</button>
+<button type="button" (click)="requestFireSupport()">Appui-feu dans 3 s</button>
 <div role="log" aria-label="Journal du poste de commandement">
   @for (entry of log(); track entry.id) {
     <p>{{ entry.time | date: 'HH:mm:ss.SSS' }} - {{ entry.source }} - {{ entry.text }}</p>

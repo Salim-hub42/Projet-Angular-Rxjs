@@ -1,7 +1,7 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { CommandLogEntry, RxjsFunction } from '../command-log';
 import { DatePipe } from '@angular/common';
-import { from, interval, map, Observable, of, Subscription } from 'rxjs';
+import { from, interval, map, Observable, of, Subscription, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface Supply {
@@ -17,6 +17,7 @@ const SUPPLY_CRATES: Supply[] = [
 
 const ORDERS_DELAY_MS = 2000;
 const PATROL_INTERVAL_MS = 1000;
+const FIRE_SUPPORT_DELAY_MS = 3000;
 
 function requestOrders(): Promise<string> {
   console.log('[QG] ordres en préparation');
@@ -60,6 +61,10 @@ export class CommandPost {
       'from',
       from(SUPPLY_CRATES).pipe(map((supply) => `${supply.label} : ${supply.quantity}`)),
     );
+  }
+
+  protected requestFireSupport(): void {
+    this.watch('timer', timer(FIRE_SUPPORT_DELAY_MS).pipe(map(() => 'Impact sur cible')));
   }
 
   private write(source: RxjsFunction, text: string): void {
